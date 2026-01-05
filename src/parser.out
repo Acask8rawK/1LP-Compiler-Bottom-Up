@@ -1,0 +1,553 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> statements
+Rule 2     statements -> statements SEMI statement
+Rule 3     statements -> statement
+Rule 4     statement -> ID ASSIGN expression
+Rule 5     statement -> PRINT LPAREN expression_list RPAREN
+Rule 6     expression -> LPAREN statement COMMA expression RPAREN
+Rule 7     expression -> expression PLUS expression
+Rule 8     expression -> expression MINUS expression
+Rule 9     expression -> expression TIMES expression
+Rule 10    expression -> expression DIVIDE expression
+Rule 11    expression -> LPAREN expression RPAREN
+Rule 12    expression -> NUM
+Rule 13    expression -> ID
+Rule 14    expression_list -> expression_list COMMA expression
+Rule 15    expression_list -> expression
+
+Terminals, with rules where they appear
+
+ASSIGN               : 4
+COMMA                : 6 14
+DIVIDE               : 10
+ID                   : 4 13
+LPAREN               : 5 6 11
+MINUS                : 8
+NUM                  : 12
+PLUS                 : 7
+PRINT                : 5
+RPAREN               : 5 6 11
+SEMI                 : 2
+TIMES                : 9
+error                : 
+
+Nonterminals, with rules where they appear
+
+expression           : 4 6 7 7 8 8 9 9 10 10 11 14 15
+expression_list      : 5 14
+program              : 0
+statement            : 2 3 6
+statements           : 1 2
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . statements
+    (2) statements -> . statements SEMI statement
+    (3) statements -> . statement
+    (4) statement -> . ID ASSIGN expression
+    (5) statement -> . PRINT LPAREN expression_list RPAREN
+
+    ID              shift and go to state 4
+    PRINT           shift and go to state 5
+
+    program                        shift and go to state 1
+    statements                     shift and go to state 2
+    statement                      shift and go to state 3
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> statements .
+    (2) statements -> statements . SEMI statement
+
+    $end            reduce using rule 1 (program -> statements .)
+    SEMI            shift and go to state 6
+
+
+state 3
+
+    (3) statements -> statement .
+
+    SEMI            reduce using rule 3 (statements -> statement .)
+    $end            reduce using rule 3 (statements -> statement .)
+
+
+state 4
+
+    (4) statement -> ID . ASSIGN expression
+
+    ASSIGN          shift and go to state 7
+
+
+state 5
+
+    (5) statement -> PRINT . LPAREN expression_list RPAREN
+
+    LPAREN          shift and go to state 8
+
+
+state 6
+
+    (2) statements -> statements SEMI . statement
+    (4) statement -> . ID ASSIGN expression
+    (5) statement -> . PRINT LPAREN expression_list RPAREN
+
+    ID              shift and go to state 4
+    PRINT           shift and go to state 5
+
+    statement                      shift and go to state 9
+
+state 7
+
+    (4) statement -> ID ASSIGN . expression
+    (6) expression -> . LPAREN statement COMMA expression RPAREN
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . expression MINUS expression
+    (9) expression -> . expression TIMES expression
+    (10) expression -> . expression DIVIDE expression
+    (11) expression -> . LPAREN expression RPAREN
+    (12) expression -> . NUM
+    (13) expression -> . ID
+
+    LPAREN          shift and go to state 12
+    NUM             shift and go to state 13
+    ID              shift and go to state 10
+
+    expression                     shift and go to state 11
+
+state 8
+
+    (5) statement -> PRINT LPAREN . expression_list RPAREN
+    (14) expression_list -> . expression_list COMMA expression
+    (15) expression_list -> . expression
+    (6) expression -> . LPAREN statement COMMA expression RPAREN
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . expression MINUS expression
+    (9) expression -> . expression TIMES expression
+    (10) expression -> . expression DIVIDE expression
+    (11) expression -> . LPAREN expression RPAREN
+    (12) expression -> . NUM
+    (13) expression -> . ID
+
+    LPAREN          shift and go to state 12
+    NUM             shift and go to state 13
+    ID              shift and go to state 10
+
+    expression_list                shift and go to state 14
+    expression                     shift and go to state 15
+
+state 9
+
+    (2) statements -> statements SEMI statement .
+
+    SEMI            reduce using rule 2 (statements -> statements SEMI statement .)
+    $end            reduce using rule 2 (statements -> statements SEMI statement .)
+
+
+state 10
+
+    (13) expression -> ID .
+
+    PLUS            reduce using rule 13 (expression -> ID .)
+    MINUS           reduce using rule 13 (expression -> ID .)
+    TIMES           reduce using rule 13 (expression -> ID .)
+    DIVIDE          reduce using rule 13 (expression -> ID .)
+    SEMI            reduce using rule 13 (expression -> ID .)
+    $end            reduce using rule 13 (expression -> ID .)
+    COMMA           reduce using rule 13 (expression -> ID .)
+    RPAREN          reduce using rule 13 (expression -> ID .)
+
+
+state 11
+
+    (4) statement -> ID ASSIGN expression .
+    (7) expression -> expression . PLUS expression
+    (8) expression -> expression . MINUS expression
+    (9) expression -> expression . TIMES expression
+    (10) expression -> expression . DIVIDE expression
+
+    SEMI            reduce using rule 4 (statement -> ID ASSIGN expression .)
+    $end            reduce using rule 4 (statement -> ID ASSIGN expression .)
+    COMMA           reduce using rule 4 (statement -> ID ASSIGN expression .)
+    PLUS            shift and go to state 16
+    MINUS           shift and go to state 17
+    TIMES           shift and go to state 18
+    DIVIDE          shift and go to state 19
+
+
+state 12
+
+    (6) expression -> LPAREN . statement COMMA expression RPAREN
+    (11) expression -> LPAREN . expression RPAREN
+    (4) statement -> . ID ASSIGN expression
+    (5) statement -> . PRINT LPAREN expression_list RPAREN
+    (6) expression -> . LPAREN statement COMMA expression RPAREN
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . expression MINUS expression
+    (9) expression -> . expression TIMES expression
+    (10) expression -> . expression DIVIDE expression
+    (11) expression -> . LPAREN expression RPAREN
+    (12) expression -> . NUM
+    (13) expression -> . ID
+
+    ID              shift and go to state 22
+    PRINT           shift and go to state 5
+    LPAREN          shift and go to state 12
+    NUM             shift and go to state 13
+
+    statement                      shift and go to state 20
+    expression                     shift and go to state 21
+
+state 13
+
+    (12) expression -> NUM .
+
+    PLUS            reduce using rule 12 (expression -> NUM .)
+    MINUS           reduce using rule 12 (expression -> NUM .)
+    TIMES           reduce using rule 12 (expression -> NUM .)
+    DIVIDE          reduce using rule 12 (expression -> NUM .)
+    SEMI            reduce using rule 12 (expression -> NUM .)
+    $end            reduce using rule 12 (expression -> NUM .)
+    COMMA           reduce using rule 12 (expression -> NUM .)
+    RPAREN          reduce using rule 12 (expression -> NUM .)
+
+
+state 14
+
+    (5) statement -> PRINT LPAREN expression_list . RPAREN
+    (14) expression_list -> expression_list . COMMA expression
+
+    RPAREN          shift and go to state 23
+    COMMA           shift and go to state 24
+
+
+state 15
+
+    (15) expression_list -> expression .
+    (7) expression -> expression . PLUS expression
+    (8) expression -> expression . MINUS expression
+    (9) expression -> expression . TIMES expression
+    (10) expression -> expression . DIVIDE expression
+
+    RPAREN          reduce using rule 15 (expression_list -> expression .)
+    COMMA           reduce using rule 15 (expression_list -> expression .)
+    PLUS            shift and go to state 16
+    MINUS           shift and go to state 17
+    TIMES           shift and go to state 18
+    DIVIDE          shift and go to state 19
+
+
+state 16
+
+    (7) expression -> expression PLUS . expression
+    (6) expression -> . LPAREN statement COMMA expression RPAREN
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . expression MINUS expression
+    (9) expression -> . expression TIMES expression
+    (10) expression -> . expression DIVIDE expression
+    (11) expression -> . LPAREN expression RPAREN
+    (12) expression -> . NUM
+    (13) expression -> . ID
+
+    LPAREN          shift and go to state 12
+    NUM             shift and go to state 13
+    ID              shift and go to state 10
+
+    expression                     shift and go to state 25
+
+state 17
+
+    (8) expression -> expression MINUS . expression
+    (6) expression -> . LPAREN statement COMMA expression RPAREN
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . expression MINUS expression
+    (9) expression -> . expression TIMES expression
+    (10) expression -> . expression DIVIDE expression
+    (11) expression -> . LPAREN expression RPAREN
+    (12) expression -> . NUM
+    (13) expression -> . ID
+
+    LPAREN          shift and go to state 12
+    NUM             shift and go to state 13
+    ID              shift and go to state 10
+
+    expression                     shift and go to state 26
+
+state 18
+
+    (9) expression -> expression TIMES . expression
+    (6) expression -> . LPAREN statement COMMA expression RPAREN
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . expression MINUS expression
+    (9) expression -> . expression TIMES expression
+    (10) expression -> . expression DIVIDE expression
+    (11) expression -> . LPAREN expression RPAREN
+    (12) expression -> . NUM
+    (13) expression -> . ID
+
+    LPAREN          shift and go to state 12
+    NUM             shift and go to state 13
+    ID              shift and go to state 10
+
+    expression                     shift and go to state 27
+
+state 19
+
+    (10) expression -> expression DIVIDE . expression
+    (6) expression -> . LPAREN statement COMMA expression RPAREN
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . expression MINUS expression
+    (9) expression -> . expression TIMES expression
+    (10) expression -> . expression DIVIDE expression
+    (11) expression -> . LPAREN expression RPAREN
+    (12) expression -> . NUM
+    (13) expression -> . ID
+
+    LPAREN          shift and go to state 12
+    NUM             shift and go to state 13
+    ID              shift and go to state 10
+
+    expression                     shift and go to state 28
+
+state 20
+
+    (6) expression -> LPAREN statement . COMMA expression RPAREN
+
+    COMMA           shift and go to state 29
+
+
+state 21
+
+    (11) expression -> LPAREN expression . RPAREN
+    (7) expression -> expression . PLUS expression
+    (8) expression -> expression . MINUS expression
+    (9) expression -> expression . TIMES expression
+    (10) expression -> expression . DIVIDE expression
+
+    RPAREN          shift and go to state 30
+    PLUS            shift and go to state 16
+    MINUS           shift and go to state 17
+    TIMES           shift and go to state 18
+    DIVIDE          shift and go to state 19
+
+
+state 22
+
+    (4) statement -> ID . ASSIGN expression
+    (13) expression -> ID .
+
+    ASSIGN          shift and go to state 7
+    RPAREN          reduce using rule 13 (expression -> ID .)
+    PLUS            reduce using rule 13 (expression -> ID .)
+    MINUS           reduce using rule 13 (expression -> ID .)
+    TIMES           reduce using rule 13 (expression -> ID .)
+    DIVIDE          reduce using rule 13 (expression -> ID .)
+
+
+state 23
+
+    (5) statement -> PRINT LPAREN expression_list RPAREN .
+
+    SEMI            reduce using rule 5 (statement -> PRINT LPAREN expression_list RPAREN .)
+    $end            reduce using rule 5 (statement -> PRINT LPAREN expression_list RPAREN .)
+    COMMA           reduce using rule 5 (statement -> PRINT LPAREN expression_list RPAREN .)
+
+
+state 24
+
+    (14) expression_list -> expression_list COMMA . expression
+    (6) expression -> . LPAREN statement COMMA expression RPAREN
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . expression MINUS expression
+    (9) expression -> . expression TIMES expression
+    (10) expression -> . expression DIVIDE expression
+    (11) expression -> . LPAREN expression RPAREN
+    (12) expression -> . NUM
+    (13) expression -> . ID
+
+    LPAREN          shift and go to state 12
+    NUM             shift and go to state 13
+    ID              shift and go to state 10
+
+    expression                     shift and go to state 31
+
+state 25
+
+    (7) expression -> expression PLUS expression .
+    (7) expression -> expression . PLUS expression
+    (8) expression -> expression . MINUS expression
+    (9) expression -> expression . TIMES expression
+    (10) expression -> expression . DIVIDE expression
+
+    PLUS            reduce using rule 7 (expression -> expression PLUS expression .)
+    MINUS           reduce using rule 7 (expression -> expression PLUS expression .)
+    SEMI            reduce using rule 7 (expression -> expression PLUS expression .)
+    $end            reduce using rule 7 (expression -> expression PLUS expression .)
+    COMMA           reduce using rule 7 (expression -> expression PLUS expression .)
+    RPAREN          reduce using rule 7 (expression -> expression PLUS expression .)
+    TIMES           shift and go to state 18
+    DIVIDE          shift and go to state 19
+
+  ! TIMES           [ reduce using rule 7 (expression -> expression PLUS expression .) ]
+  ! DIVIDE          [ reduce using rule 7 (expression -> expression PLUS expression .) ]
+  ! PLUS            [ shift and go to state 16 ]
+  ! MINUS           [ shift and go to state 17 ]
+
+
+state 26
+
+    (8) expression -> expression MINUS expression .
+    (7) expression -> expression . PLUS expression
+    (8) expression -> expression . MINUS expression
+    (9) expression -> expression . TIMES expression
+    (10) expression -> expression . DIVIDE expression
+
+    PLUS            reduce using rule 8 (expression -> expression MINUS expression .)
+    MINUS           reduce using rule 8 (expression -> expression MINUS expression .)
+    SEMI            reduce using rule 8 (expression -> expression MINUS expression .)
+    $end            reduce using rule 8 (expression -> expression MINUS expression .)
+    COMMA           reduce using rule 8 (expression -> expression MINUS expression .)
+    RPAREN          reduce using rule 8 (expression -> expression MINUS expression .)
+    TIMES           shift and go to state 18
+    DIVIDE          shift and go to state 19
+
+  ! TIMES           [ reduce using rule 8 (expression -> expression MINUS expression .) ]
+  ! DIVIDE          [ reduce using rule 8 (expression -> expression MINUS expression .) ]
+  ! PLUS            [ shift and go to state 16 ]
+  ! MINUS           [ shift and go to state 17 ]
+
+
+state 27
+
+    (9) expression -> expression TIMES expression .
+    (7) expression -> expression . PLUS expression
+    (8) expression -> expression . MINUS expression
+    (9) expression -> expression . TIMES expression
+    (10) expression -> expression . DIVIDE expression
+
+    PLUS            reduce using rule 9 (expression -> expression TIMES expression .)
+    MINUS           reduce using rule 9 (expression -> expression TIMES expression .)
+    TIMES           reduce using rule 9 (expression -> expression TIMES expression .)
+    DIVIDE          reduce using rule 9 (expression -> expression TIMES expression .)
+    SEMI            reduce using rule 9 (expression -> expression TIMES expression .)
+    $end            reduce using rule 9 (expression -> expression TIMES expression .)
+    COMMA           reduce using rule 9 (expression -> expression TIMES expression .)
+    RPAREN          reduce using rule 9 (expression -> expression TIMES expression .)
+
+  ! PLUS            [ shift and go to state 16 ]
+  ! MINUS           [ shift and go to state 17 ]
+  ! TIMES           [ shift and go to state 18 ]
+  ! DIVIDE          [ shift and go to state 19 ]
+
+
+state 28
+
+    (10) expression -> expression DIVIDE expression .
+    (7) expression -> expression . PLUS expression
+    (8) expression -> expression . MINUS expression
+    (9) expression -> expression . TIMES expression
+    (10) expression -> expression . DIVIDE expression
+
+    PLUS            reduce using rule 10 (expression -> expression DIVIDE expression .)
+    MINUS           reduce using rule 10 (expression -> expression DIVIDE expression .)
+    TIMES           reduce using rule 10 (expression -> expression DIVIDE expression .)
+    DIVIDE          reduce using rule 10 (expression -> expression DIVIDE expression .)
+    SEMI            reduce using rule 10 (expression -> expression DIVIDE expression .)
+    $end            reduce using rule 10 (expression -> expression DIVIDE expression .)
+    COMMA           reduce using rule 10 (expression -> expression DIVIDE expression .)
+    RPAREN          reduce using rule 10 (expression -> expression DIVIDE expression .)
+
+  ! PLUS            [ shift and go to state 16 ]
+  ! MINUS           [ shift and go to state 17 ]
+  ! TIMES           [ shift and go to state 18 ]
+  ! DIVIDE          [ shift and go to state 19 ]
+
+
+state 29
+
+    (6) expression -> LPAREN statement COMMA . expression RPAREN
+    (6) expression -> . LPAREN statement COMMA expression RPAREN
+    (7) expression -> . expression PLUS expression
+    (8) expression -> . expression MINUS expression
+    (9) expression -> . expression TIMES expression
+    (10) expression -> . expression DIVIDE expression
+    (11) expression -> . LPAREN expression RPAREN
+    (12) expression -> . NUM
+    (13) expression -> . ID
+
+    LPAREN          shift and go to state 12
+    NUM             shift and go to state 13
+    ID              shift and go to state 10
+
+    expression                     shift and go to state 32
+
+state 30
+
+    (11) expression -> LPAREN expression RPAREN .
+
+    PLUS            reduce using rule 11 (expression -> LPAREN expression RPAREN .)
+    MINUS           reduce using rule 11 (expression -> LPAREN expression RPAREN .)
+    TIMES           reduce using rule 11 (expression -> LPAREN expression RPAREN .)
+    DIVIDE          reduce using rule 11 (expression -> LPAREN expression RPAREN .)
+    SEMI            reduce using rule 11 (expression -> LPAREN expression RPAREN .)
+    $end            reduce using rule 11 (expression -> LPAREN expression RPAREN .)
+    COMMA           reduce using rule 11 (expression -> LPAREN expression RPAREN .)
+    RPAREN          reduce using rule 11 (expression -> LPAREN expression RPAREN .)
+
+
+state 31
+
+    (14) expression_list -> expression_list COMMA expression .
+    (7) expression -> expression . PLUS expression
+    (8) expression -> expression . MINUS expression
+    (9) expression -> expression . TIMES expression
+    (10) expression -> expression . DIVIDE expression
+
+    RPAREN          reduce using rule 14 (expression_list -> expression_list COMMA expression .)
+    COMMA           reduce using rule 14 (expression_list -> expression_list COMMA expression .)
+    PLUS            shift and go to state 16
+    MINUS           shift and go to state 17
+    TIMES           shift and go to state 18
+    DIVIDE          shift and go to state 19
+
+
+state 32
+
+    (6) expression -> LPAREN statement COMMA expression . RPAREN
+    (7) expression -> expression . PLUS expression
+    (8) expression -> expression . MINUS expression
+    (9) expression -> expression . TIMES expression
+    (10) expression -> expression . DIVIDE expression
+
+    RPAREN          shift and go to state 33
+    PLUS            shift and go to state 16
+    MINUS           shift and go to state 17
+    TIMES           shift and go to state 18
+    DIVIDE          shift and go to state 19
+
+
+state 33
+
+    (6) expression -> LPAREN statement COMMA expression RPAREN .
+
+    PLUS            reduce using rule 6 (expression -> LPAREN statement COMMA expression RPAREN .)
+    MINUS           reduce using rule 6 (expression -> LPAREN statement COMMA expression RPAREN .)
+    TIMES           reduce using rule 6 (expression -> LPAREN statement COMMA expression RPAREN .)
+    DIVIDE          reduce using rule 6 (expression -> LPAREN statement COMMA expression RPAREN .)
+    SEMI            reduce using rule 6 (expression -> LPAREN statement COMMA expression RPAREN .)
+    $end            reduce using rule 6 (expression -> LPAREN statement COMMA expression RPAREN .)
+    COMMA           reduce using rule 6 (expression -> LPAREN statement COMMA expression RPAREN .)
+    RPAREN          reduce using rule 6 (expression -> LPAREN statement COMMA expression RPAREN .)
+
